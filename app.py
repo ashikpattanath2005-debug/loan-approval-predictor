@@ -25,39 +25,38 @@ self_employed = 1 if self_employed == "Yes" else 0
 
 if st.button("Predict"):
 
-    data = pd.DataFrame([[
-
-        no_of_dependents,
-        education,
-        self_employed,
-        income_annum,
-        loan_amount,
-        loan_term,
-        cibil_score,
-        residential_assets_value,
-        commercial_assets_value,
-        luxury_assets_value,
-        bank_asset_value
-
-    ]], columns=[
-
-        'no_of_dependents',
-        'education',
-        'self_employed',
-        'income_annum',
-        'loan_amount',
-        'loan_term',
-        'cibil_score',
-        'residential_assets_value',
-        'commercial_assets_value',
-        'luxury_assets_value',
-        'bank_asset_value'
-
-    ])
+    data = pd.DataFrame(
+        [[
+            no_of_dependents,
+            education,
+            self_employed,
+            income_annum,
+            loan_amount,
+            loan_term,
+            cibil_score,
+            residential_assets_value,
+            commercial_assets_value,
+            luxury_assets_value,
+            bank_asset_value
+        ]],
+        columns=[
+            'no_of_dependents',
+            'education',
+            'self_employed',
+            'income_annum',
+            'loan_amount',
+            'loan_term',
+            'cibil_score',
+            'residential_assets_value',
+            'commercial_assets_value',
+            'luxury_assets_value',
+            'bank_asset_value'
+        ]
+    )
 
     prediction = model.predict(data)
 
-if prediction[0] == 0:
-    st.success("Loan Approved")
-else:
-    st.error("Loan Rejected")
+    if prediction[0] == 0:
+        st.success("Loan Approved")
+    else:
+        st.error("Loan Rejected")
